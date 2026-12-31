@@ -8,8 +8,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m zipfile -e LemonTycoonAlpha.zip .
       - run:  LIBDIRS="/usr/local/ps3dev/portlibs/ppu /usr/local/ps3dev/ppu"
+      - run: find . -name "*.pkg" -o -name "*.self"
       - uses: actions/upload-artifact@v4
         with:
           name: HM-Tycoon-Alpha1-PKG
-          path: LemonTycoonAlpha/*.pkg
+          path: "**/*.pkg"
         
