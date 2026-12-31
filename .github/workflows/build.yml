@@ -3,7 +3,7 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/02900/ps3-toolchain-tiny3d
+    container: psl1ght/psl1ght
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m zipfile -e LemonTycoonAlpha.zip .
