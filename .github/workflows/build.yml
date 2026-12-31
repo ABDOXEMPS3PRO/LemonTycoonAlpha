@@ -3,11 +3,11 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: psl1ght/psl1ght
+    container: ghcr.io/02900/ps3-toolchain-tiny3d
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m zipfile -e LemonTycoonAlpha.zip .
-      - run: COMPILER_PATH="/usr/local/ps3dev/ppu/powerpc64-ps3-elf/bin" PATH="/usr/local/ps3dev/ppu/bin:/usr/local/ps3dev/host/bin:$PATH" LIBDIRS="/usr/local/ps3dev/portlibs/ppu /usr/local/ps3dev/ppu" make -C LemonTycoonAlpha pkg CC=powerpc64-ps3-elf-gcc
+      - run: export PS3DEV=/usr/local/ps3dev PSL1GHT=/usr/local/ps3dev PATH=$PS3DEV/bin:$PS3DEV/ppu/bin:$PS3DEV/spu/bin:$PATH && make -C LemonTycoonAlpha pkg
       - run: ls -lh LemonTycoonAlpha/*.pkg
       - uses: actions/upload-artifact@v4
         with:
