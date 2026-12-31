@@ -7,10 +7,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m zipfile -e LemonTycoonAlpha.zip .
-      - run: ls /usr/local/ps3dev/ppu; COMPILER_PATH="/usr/local/ps3dev/ppu/powerpc64-ps3-elf/bin"  PATH="/usr/local/ps3dev/ppu/bin:/usr/local/ps3dev/host/bin:$PATH" LIBDIRS="/usr/local/ps3dev/portlibs/ppu /usr/local/ps3dev/ppu" make -C LemonTycoonAlpha pkg CC=powerpc64-ps3-elf-gcc
-      - run: mkdir -p LemonTycoonAlpha/pkgfiles && cp LemonTycoonAlpha/ICON0.PNG LemonTycoonAlpha/pkgfiles/ && /usr/local/ps3dev/bin/make_self LemonTycoonAlpha/LemonTycoonAlpha.elf LemonTycoonAlpha/pkgfiles/EBOOT.BIN && python3 /usr/local/ps3dev/bin/sfo.py --title "HM TYCOON" --appid "HMTYCOON1" LemonTycoonAlpha/pkgfiles/PARAM.SFO && python3 /usr/local/ps3dev/bin/pkg.py --contentid UP0001-HMTYCOON1_00-0000000000000000 LemonTycoonAlpha/pkgfiles/ LemonTycoonAlpha/HMTycoon.pkg && find LemonTycoonAlpha -name "*.pkg"
+      - run: |
+          export PS3DEV=/usr/local/ps3dev
+          export PSL1GHT=/usr/local/ps3dev
+          export PATH="/usr/local/ps3dev/ppu/bin:/usr/local/ps3dev/host/bin:$PATH"
+          export LIBDIRS="/usr/local/ps3dev/portlibs/ppu /usr/local/ps3dev/ppu"
+          make -C LemonTycoonAlpha pkg
+          ls -lh LemonTycoonAlpha/*.pkg
       - uses: actions/upload-artifact@v4
         with:
           name: HM-Tycoon-Alpha1-PKG
-          path: "**/*.pkg"
-        
+          path: "LemonTycoonAlpha/*.pkg"
