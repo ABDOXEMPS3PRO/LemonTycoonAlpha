@@ -1,0 +1,15 @@
+name: Build PS3 PKG
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/02900/ps3-toolchain-tiny3d
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m zipfile -e LemonTycoonAlpha.zip .
+      - run: make -C LemonTycoonAlpha pkg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HM-Tycoon-Alpha1-PKG
+          path: LemonTycoonAlpha/*.pkg
+        
