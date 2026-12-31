@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m zipfile -e LemonTycoonAlpha.zip .
-      - run:  LIBDIRS="/usr/local/ps3dev/portlibs/ppu /usr/local/ps3dev/ppu" make -C LemonTycoonAlpha pkg
+      - run: PATH="/usr/local/ps3dev/ppu/bin:/usr/local/ps3dev/host/bin:$PATH" LIBDIRS="/usr/local/ps3dev/portlibs/ppu /usr/local/ps3dev/ppu" make -C LemonTycoonAlpha pkg
       - run: find . -name "*.pkg" -o -name "*.self"
       - uses: actions/upload-artifact@v4
         with:
